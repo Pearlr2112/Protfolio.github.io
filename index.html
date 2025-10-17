@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paralya's Journey - A Digital Scrapbook</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Kalam:wght@300;400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Kalam', cursive;
+            background: linear-gradient(45deg, #f9f3e8, #faf5f0, #f5f0ea);
+            min-height: 100vh;
+            color: #3a3a3a;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Scrapbook Paper Texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(139, 69, 19, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(160, 82, 45, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(210, 180, 140, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* Decorative Elements */
+        .decorative-tape {
+            position: absolute;
+            width: 80px;
+            height: 25px;
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.6), rgba(255, 223, 0, 0.4));
+            border: 2px solid rgba(255, 215, 0, 0.8);
+            border-radius: 3px;
+            transform: rotate(-15deg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .decorative-clip {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #ff6b6b, #ee5a52);
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+            border: 3px solid #fff;
+        }
+
+        .paper-corner {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 20px solid #f5f5dc;
+            transform: rotate(45deg);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(250, 245, 240, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid #d4a574;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #8b4513;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+            background: linear-gradient(45deg, #f9f3e8, #faf5f0);
+            border: 2px solid #d4a574;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        nav a:hover::before {
+            left: 100%;
+        }
+
+        nav a:hover {
+            transform: translateY(-3px) rotate(1deg);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main Content */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Scrapbook Pages */
+        .scrapbook-page {
+            margin: 4rem 0;
+            padding: 3rem;
+            background: 
+                linear-gradient(135deg, #fefefe 0%, #f8f8f8 100%),
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="0.5" fill="%23e0e0e0" opacity="0.3"/><circle cx="75" cy="75" r="0.3" fill="%23d0d0d0" opacity="0.2"/><circle cx="50" cy="10" r="0.4" fill="%23e5e5e5" opacity="0.25"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            border-radius: 15px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            position: relative;
+            transform: rotate(-0.5deg);
+        }
+
+        .scrapbook-page:nth-child(even) {
+            transform: rotate(0.5deg);
+        }
+
+        .scrapbook-page::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, transparent, rgba(139, 69, 19, 0.1), transparent);
+            z-index: -1;
+            border-radius: 15px;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            margin-top: 0;
+            background: 
+                radial-gradient(circle at 30% 20%, rgba(255, 182, 193, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(221, 160, 221, 0.3) 0%, transparent 50%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '✨';
+            position: absolute;
+            top: 2rem;
+            left: 2rem;
+            font-size: 2rem;
+            animation: sparkle 2s infinite;
+        }
+
+        .hero::after {
+            content: '🌟';
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            font-size: 2rem;
+            animation: sparkle 2s infinite 0.5s;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.7; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .hero h1 {
+            font-family: 'Caveat', cursive;
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #8b4513;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .hero h1::after {
+            content: '💫';
+            position: absolute;
+            top: -10px;
+            right: -30px;
+            font-size: 2rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hero .subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: #6b4e3d;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .hero .objective {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            color: #5d4037;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 2px dashed #d4a574;
+            position: relative;
+        }
+
+        .hero .objective::before {
+            content: '📝';
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: #fefefe;
+            padding: 5px 10px;
+            border-radius: 50%;
+            font-size: 1.5rem;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .contact-item {
+            background: linear-gradient(45deg, #fff8e1, #fff3c4);
+            padding: 1rem 1.5rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            border: 2px solid #ffb74d;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px) rotate(2deg);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-header h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 3rem;
+            color: #8b4513;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-header::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f);
+            border-radius: 10px;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, #6bcf7f, #4ecdc4, #45b7d1);
+            border-radius: 10px;
+        }
+
+        /* Memory Cards */
+        .memory-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            margin: 2rem 0;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                0 1px 8px rgba(0, 0, 0, 0.06);
+            border: 2px solid #e0e0e0;
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .memory-card:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 40px;
+            height: 40px;
+            background: radial-gradient(circle, #ff6b6b, #ee5a52);
+            border-radius: 50%;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .memory-card h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #8b4513;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .memory-card .institution {
+            font-size: 1.3rem;
+            color: #6b4e3d;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .memory-card .date-location {
+            color: #888;
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .memory-card .description {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .memory-card .achievements {
+            background: linear-gradient(45deg, #f0f8ff, #e6f3ff);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #4ecdc4;
+            margin-top: 1.5rem;
+        }
+
+        .memory-card .achievements h4 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .memory-card .achievements ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .memory-card .achievements li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+            color: #34495e;
+        }
+
+        .memory-card .achievements li::before {
+            content: '🏆';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+        }
+
+        /* Experience Timeline */
+        .experience-timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .experience-timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #ff6b6b, #4ecdc4, #45b7d1);
+            border-radius: 2px;
+        }
+
+        .experience-item {
+            background: linear-gradient(135deg, #ffffff 0%, #f9f9f9 100%);
+            margin: 3rem 0;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid #e0e0e0;
+            position: relative;
+            margin-left: 2rem;
+            transform: rotate(-0.5deg);
+        }
+
+        .experience-item:nth-child(even) {
+            transform: rotate(0.5deg);
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            left: -2.5rem;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: #ff6b6b;
+            border-radius: 50%;
+            border: 4px solid #fff;
+            box-shadow: 0 0 0 4px #ff6b6b;
+        }
+
+        .experience-item h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: #8b4513;
+            margin-bottom: 0.5rem;
+        }
+
+        .experience-item .date {
+            background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .experience-item .description {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1.5rem;
+        }
+
+        .experience-item .highlights {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #28a745;
+        }
+
+        .experience-item .highlights ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .experience-item .highlights li {
+            padding: 0.5rem 0;
+            position: relative;
+            padding-left: 2rem;
+            color: #495057;
+        }
+
+        .experience-item .highlights li::before {
+            content: '✨';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+        }
+
+        /* Skills Gallery */
+        .skills-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .skill-polaroid {
+            background: #fff;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            transform: rotate(-3deg);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .skill-polaroid:nth-child(even) {
+            transform: rotate(3deg);
+        }
+
+        .skill-polaroid:hover {
+            transform: rotate(0deg) scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-polaroid::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background: linear-gradient(45deg, #ffd93d, #ff6b6b);
+            border-radius: 50%;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-polaroid h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: #8b4513;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .skill-polaroid .skill-content {
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+
+        .skill-polaroid .skill-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .skill-polaroid .skill-list li {
+            padding: 0.3rem 0;
+            color: #495057;
+            font-weight: 500;
+        }
+
+        .skill-polaroid .skill-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 1.1rem;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 1rem;
+        }
+
+        /* Achievement Badges */
+        .achievement-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .achievement-badge {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 3px solid #ffd93d;
+            text-align: center;
+            position: relative;
+            transform: rotate(-1deg);
+        }
+
+        .achievement-badge:nth-child(even) {
+            transform: rotate(1deg);
+        }
+
+        .achievement-badge::before {
+            content: '🏅';
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3rem;
+            background: #fff;
+            padding: 5px;
+            border-radius: 50%;
+            border: 3px solid #ffd93d;
+        }
+
+        .achievement-badge h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: #8b4513;
+            margin: 2rem 0 1rem;
+        }
+
+        .achievement-badge .description {
+            line-height: 1.6;
+            color: #555;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(45deg, #8b4513, #a0522d);
+            color: #fff;
+            text-align: center;
+            padding: 4rem 2rem;
+            margin-top: 4rem;
+            position: relative;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4, #45b7d1);
+        }
+
+        footer p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .scrapbook-page {
+                padding: 2rem;
+                margin: 2rem 0;
+            }
+
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .skills-gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-showcase {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#home">🏠 Home</a></li>
+            <li><a href="#about">👋 About</a></li>
+            <li><a href="#education">🎓 Education</a></li>
+            <li><a href="#experience">💼 Experience</a></li>
+            <li><a href="#skills">🛠️ Skills</a></li>
+            <li><a href="#achievements">🏆 Achievements</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="home" class="scrapbook-page hero">
+            <div class="decorative-tape" style="top: 20px; left: 20px;"></div>
+            <div class="decorative-clip" style="top: 30px; right: 30px;"></div>
+            
+            <h1>Paralya Ramrakhyani</h1>
+            <p class="subtitle">Information Systems & Networking Student | Queens Technical High School</p>
+            
+            <div class="objective">
+                <strong>My Journey:</strong> I'm a passionate and driven student seeking to leverage technical expertise and creativity to design innovative solutions that drive digital transformation and make meaningful contributions to organizations and communities. Every day, I work towards becoming a leader in technology while maintaining my love for creativity and human connection.
+            </div>
+
+            <div class="contact-info">
+                <div class="contact-item">📧 ramrakhyaniparalya@gmail.com</div>
+                <div class="contact-item">📱 646-732-9226</div>
+                <div class="contact-item">📍 86 05 60th RD Apt 3G, Elmhurst, NY 11373</div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="scrapbook-page">
+            <div class="decorative-tape" style="top: 15px; right: 40px; transform: rotate(25deg);"></div>
+            
+            <div class="section-header">
+                <h2>About My Journey</h2>
+            </div>
+            
+            <div class="memory-card">
+                <h3>Who I Am</h3>
+                <div class="description">
+                    I am a passionate and driven junior at Queens Technical High School, where I'm specializing in Computer Information Technology and Networking. My journey has been marked by academic excellence, maintaining a perfect 4.0 GPA while exploring the fascinating world of technology and innovation.
+                    <br><br>
+                    What sets me apart is my unique combination of technical expertise and creative expression. I don't just code – I create digital experiences that tell stories and solve real problems. My love for technology is matched only by my dedication to helping others and making a positive impact in my community.
+                    <br><br>
+                    Beyond the classroom, I'm an avid learner who believes in the power of continuous growth. Whether I'm leading the Math Team, tutoring fellow students, or working on robotics projects, I approach every challenge with curiosity and determination. My goal is to leverage technology to drive meaningful change and inspire others to pursue their passions.
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="scrapbook-page">
+            <div class="decorative-clip" style="top: 20px; left: 25px;"></div>
+            <div class="paper-corner" style="top: 40px; right: 40px;"></div>
+            
+            <div class="section-header">
+                <h2>Educational Adventures</h2>
+            </div>
+
+            <div class="memory-card">
+                <h3>Queens Technical High School</h3>
+                <div class="institution">Long Island City, New York</div>
+                <div class="date-location">Class of 2026 | GPA: 4.0</div>
+                <div class="description">
+                    My journey at Queens Technical High School has been transformative. As a student in the Computer Information Technology and Networking program, I've immersed myself in the world of cutting-edge technology while maintaining academic excellence. Being NOCTI certified for Computer Information Technology has validated my technical skills and prepared me for real-world challenges.
+                    <br><br>
+                    I've challenged myself with rigorous coursework including multiple Honors classes, AP World History, AP Language and Composition, and English 101 through the College Now program. This diverse academic experience has shaped my analytical thinking and communication skills, essential tools for any future tech leader.
+                </div>
+                <div class="achievements">
+                    <h4>Academic Excellence & Recognition</h4>
+                    <ul>
+                        <li>4 High Honor Rolls - Consistent academic performance</li>
+                        <li>7 Honor Rolls - Sustained excellence across all subjects</li>
+                        <li>2 Academic Achievement Awards - Recognition for outstanding performance</li>
+                        <li>3 Honor Society medals & 2 certificates - Leadership and academic distinction</li>
+                        <li>Triple C Award from Attorney General - Community service recognition</li>
+                        <li>2 Math Awards - Excellence in mathematical reasoning</li>
+                        <li>3 Perfect Attendance Awards - Dedication and commitment</li>
+                        <li>CTE Excellence Award - Technical program achievement</li>
+                        <li>AI Course Certificate - Advanced technology training</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <h3>LaGuardia Community College</h3>
+                <div class="institution">Long Island City, New York</div>
+                <div class="date-location">March 13, 2025 - June 4, 2025 | GPA: 4.0</div>
+                <div class="description">
+                    Taking on college-level coursework while still in high school has been both challenging and incredibly rewarding. My course in Introduction to Information Systems has provided me with a deeper understanding of how technology systems work in real-world business environments. This experience has given me a glimpse into the complexity and beauty of information systems design and management.
+                    <br><br>
+                    Maintaining a 4.0 GPA in college coursework has boosted my confidence and prepared me for the rigorous academic challenges that lie ahead in my higher education journey.
+                </div>
+            </div>
+
+            <div class="memory-card">
+                <h3>Bachelor of Arts in Indian Classical Music</h3>
+                <div class="institution">Cultural Arts Program</div>
+                <div class="date-location">March 21, 2024 - March 15, 2025</div>
+                <div class="description">
+                    My journey in Indian Classical Music represents the artistic side of my personality. Learning the fundamentals of singing and playing the Harmonium (Indian piano) has taught me discipline, patience, and the beauty of cultural expression. This musical education has enhanced my creativity and provided a perfect balance to my technical studies.
+                    <br><br>
+                                       Music has taught me about patterns, rhythm, and harmony – concepts that surprisingly translate well to programming and system design. This cultural education has deepened my appreciation for diverse forms of expression and enhanced my ability to think creatively about problem-solving.
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="scrapbook-page">
+            <div class="decorative-tape" style="top: 25px; left: 30px; transform: rotate(-20deg);"></div>
+            <div class="decorative-clip" style="bottom: 30px; right: 35px;"></div>
+            
+            <div class="section-header">
+                <h2>Professional Adventures</h2>
+            </div>
+
+            <div class="experience-timeline">
+                <div class="experience-item">
+                    <h3>Teen Tech Time at Google</h3>
+                    <div class="date">February 21, 2025</div>
+                    <div class="description">
+                        An incredible opportunity to step into the professional tech world and collaborate with Google engineers on cutting-edge projects. This experience opened my eyes to the possibilities in the tech industry and reinforced my passion for innovation.
+                    </div>
+                    <div class="highlights">
+                        <ul>
+                            <li>Participated in hands-on workshops exploring cutting-edge technologies</li>
+                            <li>Collaborated with Google engineers on innovative projects</li>
+                            <li>Gained exposure to professional tech environment and industry best practices</li>
+                            <li>Networked with industry professionals and like-minded peers</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <h3>TRAIN AI Course</h3>
+                    <div class="date">October 2023 - May 2024</div>
+                    <div class="description">
+                        Diving deep into the world of Artificial Intelligence was both challenging and exhilarating. This intensive program pushed me to master Python programming while exploring the fascinating realm of machine learning algorithms.
+                    </div>
+                    <div class="highlights">
+                        <ul>
+                            <li>Mastered fundamentals of AI programming using Python</li>
+                            <li>Achieved 110 GPA while learning algorithms and data structures</li>
+                            <li>Developed basic intelligent systems through hands-on projects</li>
+                            <li>Gained understanding of machine learning concepts and applications</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <h3>NYPD WorkPlace Challenge</h3>
+                    <div class="date">March 20, 2023 - April 14, 2023</div>
+                    <div class="description">
+                        Leading a research team on such an important social issue was both humbling and empowering. This experience taught me about the intersection of technology, social responsibility, and public service.
+                    </div>
+                    <div class="highlights">
+                        <ul>
+                            <li>Led research team investigating gun violence prevention</li>
+                            <li>Presented findings to NYPD Headquarters in Manhattan</li>
+                            <li>Demonstrated leadership and effective communication skills</li>
+                            <li>Developed research methodologies and data analysis techniques</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <h3>Arista Honor Society</h3>
+                    <div class="date">October 2023 - Present</div>
+                    <div class="description">
+                        Being part of the Arista Honor Society has been about more than academic recognition – it's been about service, leadership, and making a positive impact in my school community.
+                    </div>
+                    <div class="highlights">
+                        <ul>
+                            <li>Active Honor Society Member with multiple Academic Excellence Awards</li>
+                            <li>Participated in school leadership initiatives</li>
+                            <li>Engaged in community service projects</li>
+                            <li>Mentored younger students and promoted academic excellence</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="scrapbook-page">
+            <div class="decorative-tape" style="top: 40px; right: 25px; transform: rotate(15deg);"></div>
+            <div class="paper-corner" style="bottom: 35px; left: 30px;"></div>
+            
+            <div class="section-header">
+                <h2>Skills & Talents</h2>
+            </div>
+
+            <div class="skills-gallery">
+                <div class="skill-polaroid">
+                    <h3>Programming Languages</h3>
+                    <div class="skill-content">
+                        <div class="skill-list">
+                            <li>Python (Advanced)</li>
+                            <li>Java (Basic)</li>
+                            <li>JavaScript</li>
+                            <li>HTML & CSS</li>
+                        </div>
+                    </div>
+                    <div class="skill-caption">Building the digital future, one line of code at a time!</div>
+                </div>
+
+                <div class="skill-polaroid">
+                    <h3>Software & Tools</h3>
+                    <div class="skill-content">
+                        <div class="skill-list">
+                            <li>Microsoft Office Suite</li>
+                            <li>Onshape (Beginner)</li>
+                            <li>Video Editing</li>
+                            <li>NOCTI Certified IT</li>
+                        </div>
+                    </div>
+                    <div class="skill-caption">Tools of the trade for creativity and productivity!</div>
+                </div>
+
+                <div class="skill-polaroid">
+                    <h3>Languages</h3>
+                    <div class="skill-content">
+                        <div class="skill-list">
+                            <li>English (Fluent)</li>
+                            <li>Hindi (Fluent)</li>
+                            <li>Sindhi (Fluent)</li>
+                            <li>Urdu (Fluent)</li>
+                        </div>
+                    </div>
+                    <div class="skill-caption">Breaking barriers through multilingual communication!</div>
+                </div>
+
+                <div class="skill-polaroid">
+                    <h3>Creative Arts</h3>
+                    <div class="skill-content">
+                        <div class="skill-list">
+                            <li>Creative Writing</li>
+                            <li>Web Novel Author</li>
+                            <li>Poetry</li>
+                            <li>Indian Classical Music</li>
+                        </div>
+                    </div>
+                    <div class="skill-caption">Where technology meets artistic expression!</div>
+                </div>
+
+                <div class="skill-polaroid">
+                    <h3>Leadership & Soft Skills</h3>
+                    <div class="skill-content">
+                        <div class="skill-list">
+                            <li>Public Speaking</li>
+                            <li>Team Collaboration</li>
+                            <li>Problem-Solving</li>
+                            <li>Time Management</li>
+                        </div>
+                    </div>
+                    <div class="skill-caption">The human skills that make technology meaningful!</div>
+                </div>
+
+                <div class="skill-polaroid">
+                    <h3>Technical Specialties</h3>
+                    <div class="skill-content">
+                        <div class="skill-list">
+                            <li>Information Systems</li>
+                            <li>Computer Networking</li>
+                            <li>AI Programming</li>
+                            <li>Robotics</li>
+                        </div>
+                    </div>
+                    <div class="skill-caption">Specializing in the technologies shaping tomorrow!</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="scrapbook-page">
+            <div class="decorative-clip" style="top: 25px; left: 20px;"></div>
+            <div class="decorative-tape" style="bottom: 40px; right: 40px; transform: rotate(-10deg);"></div>
+            
+            <div class="section-header">
+                <h2>Achievements & Recognition</h2>
+            </div>
+
+            <div class="achievement-showcase">
+                <div class="achievement-badge">
+                    <h3>Academic Excellence</h3>
+                    <div class="description">
+                        Maintaining a perfect 4.0 GPA while taking on challenging coursework including AP classes and college-level courses. Recognized with 4 High Honor Rolls, 7 Honor Rolls, and 2 Academic Achievement Awards.
+                    </div>
+                </div>
+
+                <div class="achievement-badge">
+                    <h3>Leadership Recognition</h3>
+                    <div class="description">
+                        Elected President of the Math Team, leading weekly meetings and mentoring fellow students. Received Triple C Award from Attorney General for outstanding community service contributions.
+                    </div>
+                </div>
+
+                <div class="achievement-badge">
+                    <h3>Technical Excellence</h3>
+                    <div class="description">
+                        NOCTI certified in Computer Information Technology, earned CTE Excellence Award, and completed AI Course Certificate. Achieved 4 FRC Medals in robotics competitions.
+                    </div>
+                </div>
+
+                <div class="achievement-badge">
+                    <h3>Creative Recognition</h3>
+                    <div class="description">
+                        Won 1st Position (2x) in Art Competition, earned 2nd Position in Global Dance Competition, and received Bronze medal in SkillsUSA City Competition. Published web novel with thousands of views.
+                    </div>
+                </div>
+
+                <div class="achievement-badge">
+                    <h3>Honor Society</h3>
+                    <div class="description">
+                        Earned 3 Honor Society medals and 2 certificates for Honor Society membership. Active Arista Honor Society member with multiple Academic Excellence Awards.
+                    </div>
+                </div>
+
+                <div class="achievement-badge">
+                    <h3>Perfect Attendance</h3>
+                    <div class="description">
+                        Demonstrated exceptional dedication with 3 Perfect Attendance Awards, showcasing commitment to education and personal growth throughout my academic journey.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Extracurricular Activities -->
+            <div class="memory-card" style="margin-top: 4rem;">
+                <h3>Extracurricular Adventures</h3>
+                <div class="description">
+                    Beyond academics, I've immersed myself in activities that develop leadership, creativity, and technical skills:
+                </div>
+                
+                <div class="achievements">
+                    <h4>Current Activities</h4>
+                    <ul>
+                        <li><strong>Math Team President (September 2025 - Present):</strong> Leading weekly meetings, organizing competitions, and mentoring new members</li>
+                        <li><strong>Math Tutoring (September 2025 - Present):</strong> Providing personalized instruction and helping students improve grades by up to 25%</li>
+                        <li><strong>FRC Robotics Team 1796:</strong> Programming, mechanical design, and international collaboration</li>
+                        <li><strong>Skills Training Competition:</strong> Developing technical solutions under competition pressure</li>
+                        <li><strong>Web Novel Author:</strong> Published work gaining thousands of views and reader engagement</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>Thank you for taking this journey through my scrapbook! 🌟</p>
+        <p>Ready to create the future together? Let's connect and make amazing things happen!</p>
+        <p style="margin-top: 2rem; font-size: 1rem; opacity: 0.8;">
+            "Technology is not just about code – it's about creating connections, solving problems, and making the world a better place."
+        </p>
+    </footer>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Add floating animation to decorative elements
+            const decorativeElements = document.querySelectorAll('.decorative-tape, .decorative-clip, .paper-corner');
+            decorativeElements.forEach(element => {
+                element.style.animation = `float ${2 + Math.random() * 3}s ease-in-out infinite`;
+            });
+
+            // Create floating particles
+            function createFloatingParticle() {
+                const particle = document.createElement('div');
+                particle.style.position = 'fixed';
+                particle.style.width = '4px';
+                particle.style.height = '4px';
+                particle.style.backgroundColor = `hsl(${Math.random() * 360}, 70%, 70%)`;
+                particle.style.borderRadius = '50%';
+                particle.style.left = Math.random() * window.innerWidth + 'px';
+                particle.style.top = window.innerHeight + 'px';
+                particle.style.pointerEvents = 'none';
+                particle.style.zIndex = '5';
+                particle.style.opacity = '0.6';
+                
+                document.body.appendChild(particle);
+                
+                const animation = particle.animate([
+                    { transform: 'translateY(0px)', opacity: 0.6 },
+                    { transform: `translateY(-${window.innerHeight + 100}px)`, opacity: 0 }
+                ], {
+                    duration: 5000 + Math.random() * 3000,
+                    easing: 'linear'
+                });
+                
+                animation.onfinish = () => particle.remove();
+            }
+
+            // Create particles periodically
+            setInterval(createFloatingParticle, 500);
+        });
+
+        // Add CSS for float animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes float {
+                0%, 100% { transform: translateY(0px) rotate(0deg); }
+                50% { transform: translateY(-10px) rotate(5deg); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
+
